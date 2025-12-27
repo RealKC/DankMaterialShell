@@ -710,10 +710,11 @@ PanelWindow {
                             const deltaX = wheel.angleDelta.x;
                             const xBehavior = barConfig?.scrollXBehavior ?? "column";
                             const yBehavior = barConfig?.scrollYBehavior ?? "workspace";
+                            const reverseFactor = (barConfig?.scrollReversed ?? false) ? -1 : 1;
 
                             if (CompositorService.isNiri && xBehavior !== "none" && Math.abs(deltaX) > Math.abs(deltaY)) {
                                 const isMouseWheel = Math.abs(deltaX) >= 120 && (Math.abs(deltaX) % 120) === 0;
-                                const direction = deltaX < 0 ? 1 : -1;
+                                const direction = reverseFactor * (deltaX < 0 ? 1 : -1);
 
                                 if (isMouseWheel) {
                                     if (handleScrollAction(xBehavior, direction)) {
@@ -741,7 +742,7 @@ PanelWindow {
                             }
 
                             const isMouseWheel = Math.abs(deltaY) >= 120 && (Math.abs(deltaY) % 120) === 0;
-                            const direction = deltaY < 0 ? 1 : -1;
+                            const direction = reverseFactor * (deltaY < 0 ? 1 : -1);
 
                             if (isMouseWheel) {
                                 if (handleScrollAction(yBehavior, direction)) {
@@ -751,7 +752,7 @@ PanelWindow {
                             } else {
                                 scrollAccumulatorY += deltaY;
                                 if (Math.abs(scrollAccumulatorY) >= touchpadThreshold) {
-                                    const touchDirection = scrollAccumulatorY < 0 ? 1 : -1;
+                                    const touchDirection = reverseFactor * (scrollAccumulatorY < 0 ? 1 : -1);
                                     if (handleScrollAction(yBehavior, touchDirection)) {
                                         actionInProgress = true;
                                         cooldownTimer.restart();

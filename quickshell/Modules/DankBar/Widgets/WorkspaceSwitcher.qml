@@ -675,7 +675,8 @@ Item {
 
             const delta = wheel.angleDelta.y;
             const isMouseWheel = Math.abs(delta) >= 120 && (Math.abs(delta) % 120) === 0;
-            const direction = delta < 0 ? 1 : -1;
+            const reverseFactor = (barConfig?.scrollReversed ?? false) ? -1 : 1;
+            const direction = reverseFactor * (delta < 0 ? 1 : -1);
 
             if (isMouseWheel) {
                 root.switchWorkspace(direction);
@@ -684,7 +685,7 @@ Item {
             } else {
                 scrollAccumulator += delta;
                 if (Math.abs(scrollAccumulator) >= touchpadThreshold) {
-                    const touchDirection = scrollAccumulator < 0 ? 1 : -1;
+                    const touchDirection = reverseFactor * (scrollAccumulator < 0 ? 1 : -1);
                     root.switchWorkspace(touchDirection);
                     scrollInProgress = true;
                     scrollCooldown.restart();

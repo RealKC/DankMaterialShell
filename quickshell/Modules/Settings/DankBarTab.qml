@@ -855,6 +855,14 @@ Item {
                         });
                     }
                 }
+
+                SettingsToggleRow {
+                    text: I18n.tr("Reverse scrolling direction")
+                    checked: selectedBarConfig?.scrollReversed
+                    onToggled: checked => SettingsData.updateBarConfig(selectedBarId, {
+                            scrollReversed: checked
+                        })
+                }
             }
 
             SettingsCard {
